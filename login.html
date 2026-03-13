@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexusAI — Sign in</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: #fafafa;
+    color: #111;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 400px;
+    animation: fadeUp 0.45s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Brand */
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    margin-bottom: 44px;
+  }
+  .brand-mark {
+    width: 28px; height: 28px;
+    background: #111;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .brand-mark svg { width: 14px; height: 14px; fill: #fafafa; }
+  .brand-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111;
+    letter-spacing: -0.3px;
+  }
+
+  /* Header */
+  .title {
+    font-size: 26px;
+    font-weight: 500;
+    color: #111;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+  .sub {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 32px;
+    line-height: 1.5;
+  }
+  .sub a { color: #111; font-weight: 500; text-underline-offset: 2px; }
+  .sub a:hover { opacity: 0.7; }
+
+  /* Social buttons */
+  .social-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .btn-social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 14px;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 7px;
+    color: #111;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .btn-social:hover { border-color: #aaa; background: #f5f5f5; }
+
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .divider-line { flex: 1; height: 1px; background: #e5e5e5; }
+  .divider-text { font-size: 11px; color: #bbb; text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; }
+
+  /* Form */
+  .form-group { margin-bottom: 16px; }
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 6px;
+    letter-spacing: 0.1px;
+  }
+
+  .input-wrap { position: relative; }
+
+  .input-icon {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #c0c0c0;
+    display: grid;
+    place-items: center;
+  }
+  .input-icon svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+
+  input[type="email"],
+  input[type="password"],
+  input[type="text"] {
+    width: 100%;
+    padding: 10px 36px 10px 36px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    color: #111;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  input::placeholder { color: #c0c0c0; }
+  input:focus {
+    border-color: #111;
+    box-shadow: 0 0 0 2px rgba(0,0,0,0.06);
+  }
+  input.error {
+    border-color: #e11d48;
+  }
+  input.error:focus {
+    box-shadow: 0 0 0 2px rgba(225,29,72,0.08);
+  }
+
+  .toggle-pw {
+    position: absolute;
+    right: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #c0c0c0;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    transition: color 0.15s;
+  }
+  .toggle-pw:hover { color: #555; }
+  .toggle-pw svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+
+  .row-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .row-between label { margin-bottom: 0; }
+
+  .forgot-link {
+    font-size: 12px;
+    color: #888;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .forgot-link:hover { color: #111; }
+
+  .error-msg {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: #e11d48;
+    margin-top: 5px;
+  }
+  .error-msg.show { display: flex; }
+  .error-msg svg { flex-shrink: 0; }
+
+  /* Checkbox */
+  .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 20px;
+  }
+  .checkbox-label input[type="checkbox"] {
+    width: 15px; height: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    background: #fff;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    transition: all 0.15s;
+  }
+  .checkbox-label input:checked {
+    background: #111;
+    border-color: #111;
+  }
+  .checkbox-label input:checked::after {
+    content: '';
+    width: 8px; height: 8px;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 10 10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolyline points='1.5,5 4,7.5 8.5,2.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+
+  /* Submit */
+  .btn-submit {
+    width: 100%;
+    padding: 11px;
+    background: #111;
+    border: none;
+    border-radius: 7px;
+    color: #fff;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-submit:hover { background: #2a2a2a; }
+  .btn-submit:active { background: #000; }
+  .btn-submit.loading { opacity: 0.7; pointer-events: none; }
+
+  .spinner {
+    width: 14px; height: 14px;
+    border: 2px solid rgba(255,255,255,0.25);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.65s linear infinite;
+    display: none;
+  }
+  .btn-submit.loading .spinner { display: block; }
+  .btn-submit.loading .btn-label { display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Footer */
+  .signup-footer {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 13px;
+    color: #888;
+  }
+  .signup-footer a { color: #111; font-weight: 500; text-underline-offset: 2px; }
+  .signup-footer a:hover { opacity: 0.7; }
+
+  /* Success */
+  .success-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 24px 0;
+    animation: fadeUp 0.4s ease;
+  }
+  .success-screen.show { display: flex; }
+  .success-icon {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    display: grid;
+    place-items: center;
+    margin-bottom: 16px;
+    animation: pop 0.4s ease;
+  }
+  @keyframes pop {
+    from { transform: scale(0.5); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+  .success-icon svg { width: 22px; height: 22px; stroke: #16a34a; fill: none; stroke-width: 2.5; }
+  .success-title { font-size: 18px; font-weight: 500; color: #111; margin-bottom: 6px; }
+  .success-sub { font-size: 13px; color: #888; line-height: 1.5; }
+
+  /* Divider between form sections */
+  hr { border: none; border-top: 1px solid #f0f0f0; margin: 24px 0; }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- Brand -->
+  <a href="aiCluade.html" class="brand">
+    <div class="brand-mark">
+      <svg viewBox="0 0 16 16"><path d="M8 1L14 4.5V11.5L8 15L2 11.5V4.5L8 1Z"/></svg>
+    </div>
+    <span class="brand-name">NexusAI</span>
+  </a>
+
+  <!-- Header -->
+  <div class="title">Welcome back</div>
+  <p class="sub">No account? <a href="#">Sign up free →</a></p>
+
+  <!-- Social -->
+  <div class="social-row">
+    <a href="#" class="btn-social">
+      <svg width="14" height="14" viewBox="0 0 24 24">
+        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+      </svg>
+      Google
+    </a>
+    <a href="#" class="btn-social">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="#111"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      GitHub
+    </a>
+  </div>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-text">or with email</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- Form -->
+  <div id="formFields">
+    <form id="loginForm" novalidate>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <div class="input-wrap">
+          <span class="input-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+          </span>
+          <input type="email" id="email" placeholder="you@company.com" autocomplete="email">
+        </div>
+        <div class="error-msg" id="emailErr">
+          <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="7"/><path d="M8 5v3M8 11h.01"/></svg>
+          Please enter a valid email.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="row-between">
+          <label for="password">Password</label>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+        <div class="input-wrap">
+          <span class="input-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </span>
+          <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+          <button type="button" class="toggle-pw" id="togglePw" aria-label="Toggle password">
+            <svg id="eyeIcon" viewBox="0 0 24 24">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <div class="error-msg" id="pwErr">
+          <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="7"/><path d="M8 5v3M8 11h.01"/></svg>
+          Minimum 8 characters required.
+        </div>
+      </div>
+
+      <label class="checkbox-label">
+        <input type="checkbox" id="remember">
+        <span>Keep me signed in for 30 days</span>
+      </label>
+
+      <button type="submit" class="btn-submit" id="submitBtn">
+        <div class="spinner"></div>
+        <span class="btn-label">Sign in</span>
+      </button>
+
+    </form>
+  </div>
+
+  <!-- Success -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <div class="success-title">Signed in successfully</div>
+    <p class="success-sub">Redirecting you to the dashboard…</p>
+  </div>
+
+  <div class="signup-footer">
+    Don't have an account? <a href="#">Sign up free</a>
+  </div>
+
+</div>
+
+<script>
+  /* Toggle password */
+  const pwInput = document.getElementById('password');
+  const eyeIcon = document.getElementById('eyeIcon');
+  document.getElementById('togglePw').addEventListener('click', () => {
+    const show = pwInput.type === 'password';
+    pwInput.type = show ? 'text' : 'password';
+    eyeIcon.innerHTML = show
+      ? `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>`
+      : `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>`;
+  });
+
+  /* Validation */
+  function showErr(inputId, msgId) {
+    document.getElementById(inputId).classList.add('error');
+    document.getElementById(msgId).classList.add('show');
+  }
+  function clearErr(inputId, msgId) {
+    document.getElementById(inputId).classList.remove('error');
+    document.getElementById(msgId).classList.remove('show');
+  }
+
+  document.getElementById('email').addEventListener('input', () => clearErr('email', 'emailErr'));
+  document.getElementById('password').addEventListener('input', () => clearErr('password', 'pwErr'));
+
+  /* Submit */
+  document.getElementById('loginForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const email = document.getElementById('email').value.trim();
+    const pw    = document.getElementById('password').value;
+    let valid   = true;
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showErr('email', 'emailErr'); valid = false;
+    }
+    if (!pw || pw.length < 8) {
+      showErr('password', 'pwErr'); valid = false;
+    }
+    if (!valid) return;
+
+    const btn = document.getElementById('submitBtn');
+    btn.classList.add('loading');
+    setTimeout(() => {
+      btn.classList.remove('loading');
+      document.getElementById('formFields').style.display = 'none';
+      document.getElementById('successScreen').classList.add('show');
+    }, 1500);
+  });
+</script>
+</body>
+</html>
